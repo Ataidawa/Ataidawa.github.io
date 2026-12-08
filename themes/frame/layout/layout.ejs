@@ -12,8 +12,8 @@
       <%- partial('partials/header') %>
 
       <div class="main">
-        <div class="flex-container">
-          <% if (!is_home()) { %>
+        <div class="<%= page.layout === 'studio' ? 'studio-shell' : 'flex-container' %>">
+          <% if (!is_home() && page.layout !== 'studio') { %>
             <a class="back-link" href="<%= url_for('/') %>" onclick="if (document.referrer && history.length > 1) { history.back(); return false; }">← 返回</a>
           <% } %>
           <%- body %>

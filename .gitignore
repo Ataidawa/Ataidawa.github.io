@@ -1,6 +1,10 @@
 node_modules
 .runtime/
 public/
+/source/studio/downloads/Xiong-Yide-CV-C3-Gs3.zip
+/source/studio/downloads/Xiong-Yide-CVV-C3-Gs3.zip
+/source/studio/downloads/昭白TOKI_CV_1.0.0_CN.zip
+/source/studio/downloads/昭白TOKI_CVV_1.0.0_CN.zip
 db.json
 待整理/
 .canvas/

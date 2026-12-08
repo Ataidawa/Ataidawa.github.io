@@ -1,0 +1,85 @@
+<div class="studio">
+  <section class="studio-banner" aria-labelledby="studio-voicebank-title" data-studio-banner>
+    <div class="studio-stage" aria-hidden="true">
+      <span class="studio-orbit">
+        <span class="studio-ring"></span>
+        <span class="studio-ring"></span>
+        <span class="studio-ring"></span>
+      </span>
+      <span class="studio-floor"></span>
+    </div>
+    <div class="studio-art">
+      <img src="<%= url_for('/studio/media/toki.webp') %>" alt="昭白 Toki 的紫色服装立绘" width="1024" height="1536" fetchpriority="high">
+    </div>
+    <svg class="studio-logo-filter" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="studio-logo-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="0 0 0 0 .224
+                                               0 0 0 0 .098
+                                               0 0 0 0 .30
+                                               0 -1.22 0 0 1.155"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+      </defs>
+    </svg>
+    <div class="studio-copy">
+      <div class="studio-intro">
+        <h1 class="studio-kicker" id="studio-voicebank-title">昭白 Toki <span aria-hidden="true">·</span> UTAU 声库</h1>
+        <img class="studio-logo" src="<%= url_for('/studio/media/toki-logo.webp') %>" width="950" height="800" alt="" fetchpriority="high">
+        <p class="studio-description">昭白 Toki 是音色明亮、咬字靠前的个人实验男声。中文版提供 CV 与 CVV。CVV 用 TIFA 辅助标记，把真人 CV 录音里的韵尾做成独立采样。</p>
+        <p class="studio-meta">CN <span aria-hidden="true">·</span> C3 / G♯3 双音阶 <span aria-hidden="true">·</span> v1.0.0</p>
+        <div class="studio-actions">
+          <% page.previews.forEach(function (preview) { %>
+            <div class="studio-preview" data-studio-preview>
+              <button class="studio-button studio-listen" type="button" data-studio-play data-pause-label="<%= preview.pause %>" hidden>
+                <span class="studio-play-icon" aria-hidden="true"></span>
+                <span data-studio-play-label><%= preview.play %></span>
+              </button>
+              <audio controls preload="<%= preview.preload %>" aria-label="<%= preview.title %>" src="<%= url_for(preview.file) %>"></audio>
+            </div>
+          <% }); %>
+          <% page.voicebanks.forEach(function (version) {
+            const download = studioVoicebankDownload(version);
+            if (download) { %>
+              <a class="studio-button studio-download" href="<%= download.url %>"<% if (download.local) { %> download="<%= version.file %>"<% } %> aria-label="下载 <%= version.name %> 歌手安装包"><span aria-hidden="true">↓</span> 下载 <%= version.name %></a>
+            <% } else { %>
+              <span class="studio-button studio-unavailable"><%= version.name %> 待发布</span>
+            <% }
+          }); %>
+        </div>
+        <div class="studio-timeline" data-studio-timeline>
+          <input class="studio-seek" type="range" min="0" max="1" step="any" value="0" aria-label="试听播放进度" disabled>
+        </div>
+        <p class="studio-play-error" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <div class="studio-process flex-container">
+    <details>
+      <summary>CVV 是怎么做的</summary>
+      <ol>
+        <li><strong>对齐录音。</strong> 使用 OpenVPI 的 TIFA，把 C3 和 G♯3 两档的真人 CV 录音与普通话拼音对齐，输出 TextGrid 音素标记，定位主音和收尾的时间边界。</li>
+        <li><strong>截取并校准韵尾。</strong> Python 脚本依据标记从原录音截出韵尾，例如从 <code>fang</code> 取 <code>_ang</code>，再匹配它与主音的响度，调整 <code>oto.ini</code> 中的切点和重叠位置。</li>
+        <li><strong>在 OpenUtau 中调用。</strong> 中文版 CVV 使用内置的 ZH CVV+ 音素器。输入拼音后，音素器按需调用同一录音档的主音和韵尾，让长音可以先延展母音，再在合适的位置收尾。</li>
+      </ol>
+      <p>上方的欢迎语由 GPT‑SoVITS v5 合成。《茉莉花》无参试听由 CVV 声库渲染。</p>
+    </details>
+  </div>
+  <section class="studio-resources flex-container" aria-labelledby="studio-resources-title">
+    <h2 id="studio-resources-title">更多作品</h2>
+    <div class="studio-grid">
+      <% (page.resources || []).forEach(function (resource) { %>
+        <article class="studio-resource">
+          <p class="studio-platform"><%= resource.platform %></p>
+          <h3><%= resource.title %></h3>
+          <p><%= resource.description %></p>
+          <% if (resource.download) { %>
+            <a href="<%= url_for(resource.download) %>" download aria-label="<%= resource.action %>，<%= resource.title %>"><%= resource.action %> <span aria-hidden="true">↓</span></a>
+          <% } else { %>
+            <span class="studio-pending">待发布</span>
+          <% } %>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+</div>

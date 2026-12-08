@@ -18,6 +18,7 @@ menu:
   相册簿: /albums/
   友链: /friends/
   网站收藏: /marked/
+  创作工坊: /studio/
 
 # stylesheets loaded in the <head>
 stylesheets:
@@ -30,6 +31,7 @@ stylesheets:
 - /css/design-system.css
 - /css/home-cover.css
 - /css/site-motion.css
+- /css/studio.css
 
 # scripts loaded in the end of the body
 scripts:
@@ -43,6 +45,7 @@ scripts:
 - /js/text-cursor.js
 - /js/experience.js
 - /js/article-audio.js
+- /js/studio.js
 - /js/article-details.js
 - /js/article-outline.js
 - /js/button-feedback.js
