@@ -421,7 +421,7 @@ body.nav-open .music-dock,body.nav-open .music-launcher { visibility:hidden; }
 @media(prefers-reduced-motion:reduce){.copy-bubble{animation:none;}}
 .music-dock.list-below .music-list { bottom:auto; top:calc(100% + 8px); }
 /* Shared interaction language: a soft state layer and origin-based feedback. */
-.hero-link,.tag-btn,.section-more,.back-link,.footer-ic,.music-call,.music-controls button,.theme-toggle,.copy-code { position:relative; overflow:hidden; isolation:isolate; }
+.hero-link,.tag-btn,.section-more,.back-link,.footer-ic,.music-call,.music-controls button,.theme-toggle,.cover-theme-toggle,.copy-code { position:relative; overflow:hidden; isolation:isolate; }
 .button-ripple { position:absolute; border-radius:50%; background:currentColor; opacity:0; transform:translate(-50%,-50%) scale(0); pointer-events:none; z-index:2; animation:button-ripple .55s ease-out; }
 @keyframes button-ripple { 0%{opacity:.16;transform:translate(-50%,-50%) scale(0)} 70%{opacity:.1} 100%{opacity:0;transform:translate(-50%,-50%) scale(1)} }
 .music-call { background:var(--surface); transition:color .25s ease; }

@@ -1,5 +1,5 @@
 (function(){
-  var selector='.hero-link,.tag-btn,.section-more,.back-link,.footer-ic,.music-call,.music-controls button,.theme-toggle,.copy-code,.motion-card,.friend-card,.image-zoom';
+  var selector='.hero-link,.tag-btn,.section-more,.back-link,.footer-ic,.music-call,.music-controls button,.theme-toggle,.cover-theme-toggle,.copy-code,.motion-card,.friend-card,.image-zoom';
   document.addEventListener('pointerdown',function(e){
     var button=e.target.closest(selector);if(!button||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     var r=button.getBoundingClientRect(),width=button.offsetWidth||r.width,height=button.offsetHeight||r.height;

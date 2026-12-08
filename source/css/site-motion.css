@@ -65,14 +65,15 @@ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body:has(.portfolio-cover):not(.cover-nav-visible) .header :is(.site-nav,.menu-btn,.theme-toggle) { opacity:0; visibility:hidden; pointer-events:none; }
 .header :is(.site-nav,.menu-btn,.theme-toggle) { transition:opacity 240ms ease,visibility 240ms ease,transform 240ms ease; }
 .cover-navigation { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:12px 24px; }
-.cover-navigation a { color:var(--accent); padding:10px 0; white-space:nowrap; }
+.cover-navigation :is(a,.cover-theme-toggle) { color:var(--accent); }
+.cover-navigation a { padding:10px 0; white-space:nowrap; }
 .main .cover-navigation a.motion-link { background-position:var(--underline-origin,50%) calc(50% + .5em + 3px); }
-.cover-theme-toggle { display:inline-grid; place-items:center; width:40px; height:40px; flex-shrink:0; padding:0; border:0; border-radius:50%; background:transparent; color:var(--ink-soft); cursor:pointer; }
-.cover-theme-toggle:hover { background:var(--hover); color:var(--ink); }
+.cover-theme-toggle { display:inline-grid; place-items:center; width:40px; height:40px; flex-shrink:0; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; transition:color 180ms ease,background-color 180ms ease; }
+.cover-theme-toggle:hover { background:var(--hover); }
 .cover-theme-toggle svg { display:block; width:21px; height:21px; }
 .cover-navigation a:focus-visible,.cover-theme-toggle:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 @media(max-width:688px) { .cover-navigation { width:100%; justify-content:flex-start; gap:4px 18px; font-size:12px; } .cover-navigation a { min-height:24px; display:flex; align-items:center; } }
-@media(prefers-reduced-motion:reduce) { .header :is(.site-nav,.menu-btn,.theme-toggle) { transition:none; } }
+@media(prefers-reduced-motion:reduce) { .header :is(.site-nav,.menu-btn,.theme-toggle),.cover-theme-toggle { transition:none; } }
 /* On the cover the complete header is outside the viewport, without layout shifts. */
 body:has(.portfolio-cover) .header { position:fixed; top:0; left:0; right:0; z-index:1000; transition:transform 260ms var(--motion-ease),opacity 260ms ease; }
 body:has(.portfolio-cover):not(.cover-nav-visible) .header { transform:translateY(-110%); opacity:0; visibility:hidden; pointer-events:none; }
