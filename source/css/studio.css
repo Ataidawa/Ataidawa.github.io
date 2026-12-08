@@ -11,6 +11,7 @@
   --studio-ink: #241438;
   --studio-muted: #4b3765;
   --studio-accent: #4c287b;
+  --studio-logo-color: #39194d;
   --studio-field: linear-gradient(108deg, #ece3fc 3%, #e4d8f9 42%, #bba2e7 77%, #d9c6f5);
   --studio-line: #7755a551;
   --studio-button: #fbf7ff;
@@ -29,6 +30,7 @@
   --studio-ink: #fbf5ff;
   --studio-muted: #e3d1f9;
   --studio-accent: #ebd9ff;
+  --studio-logo-color: var(--studio-accent);
   --studio-field: linear-gradient(108deg, #29203d 3%, #37264f 42%, #67488d 77%, #3b2856);
   --studio-line: #f0d9ff53;
   --studio-button: #2d1b45;
@@ -130,6 +132,7 @@
 }
 
 .studio-logo-filter { position: absolute; }
+.studio-logo-filter feFlood { flood-color: var(--studio-logo-color); }
 
 .studio-logo {
   display: block;
@@ -137,10 +140,6 @@
   height: auto;
   margin: 8px 0 12px;
   filter: url(#studio-logo-ink);
-}
-
-[data-theme="dark"] .studio-logo {
-  filter: url(#studio-logo-ink) brightness(0) invert(.92);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -354,13 +353,14 @@
   .studio-floor { inset: 12% -40% 50%; mask-image: linear-gradient(black, transparent); }
   .studio-art {
     top: 0;
-    right: 50%;
+    right: 45%;
     bottom: auto;
     --studio-art-x: 50%;
-    width: min(97%, 500px);
-    height: var(--studio-art-row);
+    width: min(168%, 760px);
+    height: clamp(340px, 54svh, 490px);
     overflow: hidden;
-    mask-image: linear-gradient(black 75%, transparent);
+    mask-image: linear-gradient(black 58%, transparent 100%), linear-gradient(to right, transparent 8%, black 42%);
+    mask-composite: intersect;
   }
   .studio-copy {
     grid-row: 2;

@@ -14,11 +14,13 @@
     <svg class="studio-logo-filter" width="0" height="0" aria-hidden="true">
       <defs>
         <filter id="studio-logo-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feColorMatrix type="matrix" values="0 0 0 0 .224
-                                               0 0 0 0 .098
-                                               0 0 0 0 .30
+          <feColorMatrix type="matrix" values="0 0 0 0 0
+                                               0 0 0 0 0
+                                               0 0 0 0 0
                                                0 -1.22 0 0 1.155"/>
-          <feComposite in2="SourceAlpha" operator="in"/>
+          <feComposite in2="SourceAlpha" operator="in" result="logo-mask"/>
+          <feFlood/>
+          <feComposite in2="logo-mask" operator="in"/>
         </filter>
       </defs>
     </svg>
