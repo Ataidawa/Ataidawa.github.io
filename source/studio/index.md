@@ -13,15 +13,16 @@ previews:
   - title: 欢迎语
     play: 播放试听
     pause: 暂停试听
-    file: /studio/media/toki-welcome.wav
+    file: /studio/media/toki-welcome.mp3
     preload: auto
   - title: 茉莉花 · CVV 无参
     play: 茉莉花（无参）
     pause: 暂停茉莉花
-    file: /studio/media/toki-jasmine-cvv.wav
-    preload: none
+    file: /studio/media/toki-jasmine-cvv.mp3
+    preload: auto
 resources:
-  - title: 文件夹封面工具
+  - id: folder-cover
+    title: 文件夹封面工具
     platform: Windows
     description: 为产品资料文件夹设置封面，让缩略图更容易辨认。
     download: /studio/downloads/Folder-Cover-v26.zip

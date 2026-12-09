@@ -1,5 +1,6 @@
+<% const folderCover = page.resources.find(resource => resource.id === 'folder-cover'); %>
 <div class="studio">
-  <section class="studio-banner" aria-labelledby="studio-voicebank-title" data-studio-banner>
+  <div class="studio-carousel" role="region" aria-label="工坊精选" data-studio-carousel>
     <div class="studio-stage" aria-hidden="true">
       <span class="studio-orbit">
         <span class="studio-ring"></span>
@@ -8,54 +9,74 @@
       </span>
       <span class="studio-floor"></span>
     </div>
-    <div class="studio-art">
-      <img src="<%= url_for('/studio/media/toki.webp') %>" alt="昭白 Toki 的紫色服装立绘" width="1024" height="1536" fetchpriority="high">
+    <div class="studio-folder-field" aria-hidden="true">
+      <span class="studio-folder-grid"></span>
     </div>
-    <svg class="studio-logo-filter" width="0" height="0" aria-hidden="true">
-      <defs>
-        <filter id="studio-logo-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feColorMatrix type="matrix" values="0 0 0 0 0
-                                               0 0 0 0 0
-                                               0 0 0 0 0
-                                               0 -1.22 0 0 1.155"/>
-          <feComposite in2="SourceAlpha" operator="in" result="logo-mask"/>
-          <feFlood/>
-          <feComposite in2="logo-mask" operator="in"/>
-        </filter>
-      </defs>
-    </svg>
-    <div class="studio-copy">
-      <div class="studio-intro">
-        <h1 class="studio-kicker" id="studio-voicebank-title">昭白 Toki <span aria-hidden="true">·</span> UTAU 声库</h1>
-        <img class="studio-logo" src="<%= url_for('/studio/media/toki-logo.webp') %>" width="950" height="800" alt="" fetchpriority="high">
-        <p class="studio-description">昭白 Toki 是音色明亮、咬字靠前的个人实验男声。中文版提供 CV 与 CVV。CVV 用 TIFA 辅助标记，把真人 CV 录音里的韵尾做成独立采样。</p>
-        <p class="studio-meta">CN <span aria-hidden="true">·</span> C3 / G♯3 双音阶 <span aria-hidden="true">·</span> v1.0.0</p>
-        <div class="studio-actions">
-          <% page.previews.forEach(function (preview) { %>
-            <div class="studio-preview" data-studio-preview>
-              <button class="studio-button studio-listen" type="button" data-studio-play data-pause-label="<%= preview.pause %>" hidden>
-                <span class="studio-play-icon" aria-hidden="true"></span>
-                <span data-studio-play-label><%= preview.play %></span>
-              </button>
-              <audio controls preload="<%= preview.preload %>" aria-label="<%= preview.title %>" src="<%= url_for(preview.file) %>"></audio>
-            </div>
-          <% }); %>
-          <% page.voicebanks.forEach(function (version) {
-            const download = studioVoicebankDownload(version);
-            if (download) { %>
-              <a class="studio-button studio-download" href="<%= download.url %>"<% if (download.local) { %> download="<%= version.file %>"<% } %> aria-label="下载 <%= version.name %> 歌手安装包"><span aria-hidden="true">↓</span> 下载 <%= version.name %></a>
-            <% } else { %>
-              <span class="studio-button studio-unavailable"><%= version.name %> 待发布</span>
-            <% }
-          }); %>
-        </div>
-        <div class="studio-timeline" data-studio-timeline>
-          <input class="studio-seek" type="range" min="0" max="1" step="any" value="0" aria-label="试听播放进度" disabled>
-        </div>
-        <p class="studio-play-error" role="status"></p>
+    <section class="studio-banner" id="studio-voicebank-slide" aria-labelledby="studio-voicebank-title" data-studio-banner data-studio-slide>
+      <div class="studio-art">
+        <img src="<%= url_for('/studio/media/toki.webp') %>" alt="昭白 Toki 的紫色服装立绘" width="1024" height="1536" fetchpriority="high">
       </div>
-    </div>
-  </section>
+      <svg class="studio-logo-filter" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="studio-logo-ink" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="0 0 0 0 0
+                                                 0 0 0 0 0
+                                                 0 0 0 0 0
+                                                 0 -1.22 0 0 1.155"/>
+            <feComposite in2="SourceAlpha" operator="in" result="logo-mask"/>
+            <feFlood/>
+            <feComposite in2="logo-mask" operator="in"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="studio-copy">
+        <div class="studio-intro">
+          <h1 class="studio-kicker" id="studio-voicebank-title">昭白 Toki <span aria-hidden="true">·</span> UTAU 声库</h1>
+          <img class="studio-logo" src="<%= url_for('/studio/media/toki-logo.webp') %>" width="950" height="800" alt="" fetchpriority="high">
+          <p class="studio-description">昭白 Toki 是音色明亮、咬字靠前的个人实验男声。中文版提供 CV 与 CVV。CVV 用 TIFA 辅助标记，把真人 CV 录音里的韵尾做成独立采样。</p>
+          <p class="studio-meta">CN <span aria-hidden="true">·</span> C3 / G♯3 双音阶 <span aria-hidden="true">·</span> v1.0.0</p>
+          <div class="studio-actions">
+            <% page.previews.forEach(function (preview) { %>
+              <div class="studio-preview" data-studio-preview>
+                <button class="studio-button studio-listen" type="button" data-studio-play data-pause-label="<%= preview.pause %>" hidden>
+                  <span class="studio-play-icon" aria-hidden="true"></span>
+                  <span data-studio-play-label><%= preview.play %></span>
+                </button>
+                <audio controls preload="<%= preview.preload %>" aria-label="<%= preview.title %>" src="<%= url_for(preview.file) %>"></audio>
+              </div>
+            <% }); %>
+            <% page.voicebanks.forEach(function (version) {
+              const download = studioVoicebankDownload(version);
+              if (download) { %>
+                <a class="studio-button studio-download" href="<%= download.url %>"<% if (download.local) { %> download="<%= version.file %>"<% } %> aria-label="下载 <%= version.name %> 歌手安装包"><span aria-hidden="true">↓</span> 下载 <%= version.name %></a>
+              <% } else { %>
+                <span class="studio-button studio-unavailable"><%= version.name %> 待发布</span>
+              <% }
+            }); %>
+          </div>
+          <div class="studio-timeline" data-studio-timeline>
+            <input class="studio-seek" type="range" min="0" max="1" step="any" value="0" aria-label="试听播放进度" disabled>
+          </div>
+          <p class="studio-play-error" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="studio-banner studio-folder-banner" id="studio-folder-slide" aria-labelledby="studio-folder-title" data-studio-slide inert>
+      <div class="studio-folder-art" aria-hidden="true">
+        <img src="<%= url_for('/studio/media/folder-cover-mascot.webp') %>" width="950" height="950" alt="">
+      </div>
+      <div class="studio-copy">
+        <div class="studio-intro">
+          <p class="studio-kicker">Windows 10 / 11 · v26</p>
+          <h2 id="studio-folder-title">文件夹<br>封面工具</h2>
+          <p class="studio-description">给产品资料文件夹设一张照片封面，在资源管理器里一眼找到要用的资料。支持右键设置、批量应用，也可随时移除封面。</p>
+          <a class="studio-button studio-download" href="<%= url_for(folderCover.download) %>" download aria-label="下载文件夹封面工具 v26"><span aria-hidden="true">↓</span> <%= folderCover.action %></a>
+        </div>
+      </div>
+    </section>
+    <button class="studio-carousel-edge studio-carousel-prev" type="button" data-studio-step="-1" aria-label="上一张 Banner" hidden></button>
+    <button class="studio-carousel-edge studio-carousel-next" type="button" data-studio-step="1" aria-label="下一张 Banner" hidden></button>
+  </div>
   <div class="studio-process flex-container">
     <details>
       <summary>CVV 是怎么做的</summary>

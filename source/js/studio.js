@@ -2,6 +2,100 @@
   let activeAudio;
   let parallax;
   let portraitEntry;
+  let carouselController;
+
+  function initCarousel(carousel) {
+    carouselController?.abort();
+    if (!carousel) return;
+
+    carouselController = new AbortController();
+    const { signal } = carouselController;
+    const slides = [...carousel.querySelectorAll('[data-studio-slide]')];
+    const edges = carousel.querySelectorAll('[data-studio-step]');
+    const audio = [...carousel.querySelectorAll('audio')];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let current = 0;
+    let timer;
+    let transition;
+    let touchStart;
+
+    function canRotate() {
+      if (transition || reducedMotion.matches || document.hidden || audio.some(clip => !clip.paused && !clip.ended)) return false;
+      const focus = document.activeElement;
+      return !slides[current].contains(focus) || !focus.matches(':focus-visible');
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      if (canRotate()) timer = setTimeout(() => {
+        if (canRotate()) show(1);
+      }, 18000);
+    }
+
+    function show(direction) {
+      if (transition) return;
+      const outgoing = slides[current];
+      current = (current + direction + slides.length) % slides.length;
+      const incoming = slides[current];
+      outgoing.querySelectorAll('audio').forEach(clip => clip.pause());
+      outgoing.inert = true;
+      incoming.inert = false;
+      carousel.dataset.slide = current;
+
+      if (reducedMotion.matches) {
+        schedule();
+        return;
+      }
+
+      outgoing.classList.add('is-leaving');
+      const options = { duration: 840, easing: 'cubic-bezier(.24,.65,.22,1)' };
+      const motion = (offset, opacity) => ({ transform: 'translateX(' + offset + '%)', opacity });
+      transition = [
+        outgoing.animate([motion(0, 1), motion(-direction * 14, 0)], { ...options, fill: 'forwards' }),
+        incoming.animate([motion(direction * 14, 0), motion(0, 1)], options)
+      ];
+      Promise.allSettled(transition.map(animation => animation.finished)).then(() => {
+        if (signal.aborted) return;
+        outgoing.classList.remove('is-leaving');
+        transition.forEach(animation => animation.cancel());
+        transition = undefined;
+        schedule();
+      });
+    }
+
+    edges.forEach(button => {
+      button.hidden = false;
+      button.addEventListener('click', () => show(Number(button.dataset.studioStep)), { signal });
+    });
+    reducedMotion.addEventListener('change', schedule, { signal });
+
+    carousel.addEventListener('touchstart', event => {
+      touchStart = event.touches.length === 1 && !event.target.closest('button, a, input')
+        ? event.touches[0] : undefined;
+    }, { passive: true, signal });
+    carousel.addEventListener('touchend', event => {
+      if (!touchStart) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - touchStart.clientX;
+      const dy = end.clientY - touchStart.clientY;
+      touchStart = undefined;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) show(dx < 0 ? 1 : -1);
+    }, { passive: true, signal });
+    carousel.addEventListener('touchcancel', () => { touchStart = undefined; }, { passive: true, signal });
+
+    ['play', 'pause', 'ended', 'error', 'focusin', 'focusout'].forEach(event => {
+      carousel.addEventListener(event, schedule, { capture: true, signal });
+    });
+    document.addEventListener('visibilitychange', schedule, { signal });
+    signal.addEventListener('abort', () => {
+      clearTimeout(timer);
+      transition?.forEach(animation => animation.cancel());
+    }, { once: true });
+
+    carousel.dataset.slide = '0';
+    carousel.classList.add('is-ready');
+    schedule();
+  }
 
   function animatePortrait(banner) {
     portraitEntry?.cancel();
@@ -151,7 +245,8 @@
 
   function initStudio() {
     const banner = document.querySelector('[data-studio-banner]');
-    initParallax(banner);
+    initCarousel(banner?.closest('[data-studio-carousel]'));
+    initParallax(banner?.closest('[data-studio-carousel]'));
     animatePortrait(banner);
     if (activeAudio && !activeAudio.isConnected) {
       activeAudio.pause();
